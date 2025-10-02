@@ -129,7 +129,7 @@ function spawnObstacle() {
         width: OBSTACLE_WIDTH,
         height: OBSTACLE_HEIGHT,
         color: 'blue',
-        scored: false  // NEW: Track if this obstacle has been scored
+        scored: false
     };
     
     obstacles.push(obstacle);
@@ -142,11 +142,9 @@ function updateObstacles() {
     for (let i = 0; i < obstacles.length; i++) {
         obstacles[i].y += OBSTACLE_SPEED;
         
-        // NEW: Check if obstacle has passed the player (been dodged)
-        // Only count once per obstacle
         if (!obstacles[i].scored && obstacles[i].y > player.y + player.height) {
-            score++;  // Increment score when obstacle passes player
-            obstacles[i].scored = true;  // Mark as scored so we don't count it again
+            score++;
+            obstacles[i].scored = true;
         }
     }
     
@@ -220,9 +218,6 @@ function gameLoop() {
         updatePlayer();
         updateObstacles();
         checkGameOver();
-        
-        // REMOVED: Old scoring logic (every 10 frames)
-        // Score is now incremented in updateObstacles() when dodging
     }
     
     drawObstacles();
